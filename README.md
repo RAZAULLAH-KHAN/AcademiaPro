@@ -93,7 +93,6 @@ d:/intership-full stack development/
 │   └── vite.config.js
 │
 ├── Full_Stack_Institute_Management_PRD.md
-├── Antigravity_Master_Prompt_Institute_Management.md
 └── README.md
 ```
 
