@@ -7,7 +7,7 @@ WORKDIR /app
 
 # Install dependencies first for build caching
 COPY package*.json ./
-RUN npm ci --no-audit
+RUN npm install --no-audit
 
 # Copy source code and build production assets
 COPY . .

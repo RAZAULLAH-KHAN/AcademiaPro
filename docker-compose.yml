@@ -2,6 +2,20 @@ version: '3.8'
 
 services:
   # ==========================================
+  # MongoDB Database Service
+  # ==========================================
+  mongo:
+    image: mongo:latest
+    container_name: academiapro-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - academiapro-network
+
+  # ==========================================
   # Backend API Service
   # ==========================================
   backend:
@@ -15,10 +29,12 @@ services:
     environment:
       - PORT=5000
       - NODE_ENV=production
-      - MONGODB_URI=mongodb+srv://razau0021_db_user:Razakhan1234@cluster0.5jtflh7.mongodb.net/institute_db?retryWrites=true&w=majority
+      - MONGODB_URI=mongodb://mongo:27017/institute_db
       - JWT_SECRET=supersecret_academiapro_jwt_key_2026_razaullah
       - JWT_EXPIRE=30d
       - CLIENT_URL=http://localhost:3000
+    depends_on:
+      - mongo
     networks:
       - academiapro-network
 
@@ -39,6 +55,9 @@ services:
       - backend
     networks:
       - academiapro-network
+
+volumes:
+  mongo-data:
 
 networks:
   academiapro-network:

@@ -61,6 +61,15 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
+  const server = app.listen(PORT, () => {
+    console.log(`====================================================`);
+    console.log(` AcademiaPro Enterprise API Server Running          `);
+    console.log(` Port:    http://localhost:${PORT}                   `);
+    console.log(` Health:  http://localhost:${PORT}/api/health        `);
+    console.log(` Mode:    ${process.env.NODE_ENV || 'development'}  `);
+    console.log(`====================================================`);
+  });
+
   try {
     // Connect to database
     await connectDB();
@@ -71,21 +80,11 @@ const startServer = async () => {
       console.log('[Server] No existing users found. Auto-seeding initial demo data...');
       await seedData();
     }
-
-    const server = app.listen(PORT, () => {
-      console.log(`====================================================`);
-      console.log(` AcademiaPro Enterprise API Server Running          `);
-      console.log(` Port:    http://localhost:${PORT}                   `);
-      console.log(` Health:  http://localhost:${PORT}/api/health        `);
-      console.log(` Mode:    ${process.env.NODE_ENV || 'development'}  `);
-      console.log(`====================================================`);
-    });
-
-    return server;
-  } catch (error) {
-    console.error('[Server] Failed to initialize server:', error);
-    process.exit(1);
+  } catch (dbError) {
+    console.error('[Server] Database connection deferred/failed:', dbError.message);
   }
+
+  return server;
 };
 
 if (require.main === module) {
