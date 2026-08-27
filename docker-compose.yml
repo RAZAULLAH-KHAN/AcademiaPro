@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # ==========================================
+  # Backend API Service
+  # ==========================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: academiapro-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb+srv://razau0021_db_user:Razakhan1234@cluster0.5jtflh7.mongodb.net/institute_db?retryWrites=true&w=majority
+      - JWT_SECRET=supersecret_academiapro_jwt_key_2026_razaullah
+      - JWT_EXPIRE=30d
+      - CLIENT_URL=http://localhost:3000
+    networks:
+      - academiapro-network
+
+  # ==========================================
+  # Frontend Web Application (Nginx)
+  # ==========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:5000/api
+    container_name: academiapro-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - academiapro-network
+
+networks:
+  academiapro-network:
+    driver: bridge
